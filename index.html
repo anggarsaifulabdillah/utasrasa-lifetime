@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>UtasRasa - Generator 30 Hari Threads UMKM Kuliner</title>
+<style>
+  :root {
+    --bg-main: #0c0f12;
+    --bg-card: #151a21;
+    --bg-card-hover: #1c232d;
+    --bg-input: #0a0d10;
+    --border-color: #27313f;
+    --text-primary: #f3f5f8;
+    --text-secondary: #94a3b8;
+    --text-muted: #627285;
+    --accent: #ff5a36;
+    --accent-glow: rgba(255, 90, 54, 0.25);
+    --accent-light: #ff7a5c;
+    --badge-bg: #222c3a;
+    --success: #10b981;
+    --success-bg: rgba(16, 185, 129, 0.15);
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding-bottom: calc(76px + var(--safe-bottom));
+    overflow-x: hidden;
+  }
+
+  /* Header Bar */
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(12, 15, 18, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-logo {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, #ff5a36, #ff8c42);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 900;
+    font-size: 19px;
+    box-shadow: 0 4px 12px var(--accent-glow);
+  }
+
+  .brand-title {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: #fff;
+    line-height: 1.1;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  /* Layout Container */
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px 16px 24px;
+  }
+
+  .section {
+    display: none;
+    animation: fadeIn 0.2s ease-out forwards;
+  }
+
+  .section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    margin-bottom: 18px;
+  }
+
+  .section-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.4px;
+  }
+
+  .section-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Forms */
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 14px;
+    color: var(--text-primary);
+    transition: all 0.15s ease;
+  }
+
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 480px) {
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--bg-card-hover);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+
+  .btn:hover {
+    background: #232c38;
+    border-color: #3b4859;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #ff5a36, #ff7a5c);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 15px var(--accent-glow);
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #f04e29, #ff6b4a);
+  }
+
+  .btn-sm {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .btn-block {
+    width: 100%;
+    padding: 13px;
+    font-size: 15px;
+    border-radius: var(--radius-md);
+  }
+
+  .btn-icon {
+    padding: 8px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Progress Banner */
+  .progress-card {
+    background: linear-gradient(135deg, #182230, #131922);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .progress-bar-bg {
+    width: 100%;
+    height: 6px;
+    background: #0a0d10;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  /* Calendar Filter Chips */
+  .filter-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    scrollbar-width: none;
+  }
+
+  .filter-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chip {
+    padding: 6px 13px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .chip.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* Day Thread Item */
+  .thread-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    margin-bottom: 14px;
+    overflow: hidden;
+    transition: transform 0.1s, border-color 0.15s;
+  }
+
+  .thread-card.posted {
+    opacity: 0.7;
+    border-color: var(--success);
+  }
+
+  .thread-header {
+    padding: 12px 16px;
+    background: #11161d;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .day-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    background: rgba(255, 90, 54, 0.12);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .pillar-badge {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+    background: var(--badge-bg);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  .thread-body {
+    padding: 16px;
+  }
+
+  /* Visual Threads Mockup */
+  .threads-preview {
+    border-left: 2px dashed var(--border-color);
+    margin-left: 14px;
+    padding-left: 18px;
+    position: relative;
+  }
+
+  .mock-post {
+    margin-bottom: 14px;
+    position: relative;
+  }
+
+  .mock-post:last-child {
+    margin-bottom: 0;
+  }
+
+  .mock-avatar {
+    position: absolute;
+    left: -29px;
+    top: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--bg-card);
+  }
+
+  .mock-meta {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .mock-content {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--text-primary);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .mock-content strong {
+    color: #fff;
+  }
+
+  .thread-footer {
+    padding: 10px 16px;
+    background: #10141a;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .status-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    user-select: none;
+    color: var(--text-secondary);
+  }
+
+  .status-checkbox {
+    accent-color: var(--success);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+
+  .thread-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  /* Bank Hooks Grid */
+  .hook-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+
+  .hook-card:hover {
+    border-color: var(--accent);
+  }
+
+  .hook-text {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--text-primary);
+  }
+
+  .hook-cat {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* Toast Notification */
+  .toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: #1e2735;
+    color: #fff;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  /* Bottom Tab Navigation Bar */
+  .tab-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: #0f1318;
+    border-top: 1px solid var(--border-color);
+    padding-bottom: var(--safe-bottom);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: calc(64px + var(--safe-bottom));
+  }
+
+  .tab-btn {
+    flex: 1;
+    height: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    font-size: 10.5px;
+    font-weight: 600;
+    transition: color 0.15s ease;
+    padding-bottom: var(--safe-bottom);
+  }
+
+  .tab-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+    transition: transform 0.15s ease;
+  }
+
+  .tab-btn.active {
+    color: var(--accent);
+  }
+
+  .tab-btn.active svg {
+    transform: scale(1.12);
+  }
+
+  /* Empty State */
+  .empty-state {
+    text-align: center;
+    padding: 40px 16px;
+    color: var(--text-muted);
+  }
+
+  .empty-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+  }
+
+  /* Badge Guide */
+  .guide-step {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .guide-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .guide-text h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .guide-text p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+
+  /* Modal Edit Thread */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-backdrop.show {
+    display: flex;
+  }
+
+  .modal-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    width: 100%;
+    max-width: 520px;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .modal-head {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .modal-body {
+    padding: 18px;
+    overflow-y: auto;
+  }
+
+  .modal-foot {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    background: #11161d;
+  }
+
+  .auth-screen{max-width:440px;margin:8vh auto;padding:24px;background:#151a21;border:1px solid #27313f;border-radius:18px;color:#f3f5f8}
+  .auth-screen h1{font-size:24px;margin-bottom:8px}.auth-screen p{color:#94a3b8;font-size:14px;line-height:1.5;margin-bottom:16px}
+  .auth-screen input{width:100%;padding:12px;margin:6px 0 12px;background:#0a0d10;border:1px solid #27313f;border-radius:8px;color:#fff}
+  .auth-screen button{padding:11px 15px;border:0;border-radius:8px;background:#ff5a36;color:#fff;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
+  .auth-screen button.secondary{background:#27313f}.auth-msg{font-size:13px;min-height:20px;color:#ffb39f;margin-top:8px}
+  #appShell{display:none}#adminPanel{max-width:760px;margin:18px auto;padding:16px;background:#151a21;border:1px solid #27313f;border-radius:12px;color:#fff}
+  #adminPanel input{padding:10px;background:#0a0d10;color:#fff;border:1px solid #27313f;border-radius:7px;margin:4px}
+
+</style>
+</head>
+<body>
+
+<!-- Header -->
+
+<section id="authScreen" class="auth-screen">
+  <h1>UtasRasa</h1>
+  <p>Masuk menggunakan akun kamu. Jika belum memiliki lisensi, buat akun lalu masukkan kode aktivasi.</p>
+  <label>Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="email@contoh.com">
+  <label>Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter">
+  <div><button id="btnSignIn">Masuk</button><button id="btnSignUp" class="secondary">Buat akun</button></div>
+  <hr style="border-color:#27313f;margin:16px 0">
+  <label>Kode aktivasi (jika sudah punya)</label><input id="activationCode" type="text" placeholder="Masukkan kode aktivasi">
+  <button id="btnRedeem">Aktifkan lisensi</button>
+  <div id="authMessage" class="auth-msg" role="status"></div>
+</section>
+<div id="appShell">
+  <div style="max-width:760px;margin:10px auto;padding:0 16px;display:flex;justify-content:flex-end;gap:8px">
+    <span id="signedInAs" style="color:#94a3b8;font-size:12px;align-self:center"></span>
+    <button class="btn" id="btnSignOut">Keluar</button>
+  </div>
+  <section id="adminPanel" hidden>
+    <h3 style="margin-bottom:10px">Panel Admin — Kode Aktivasi</h3>
+    <button id="btnCreateCode">Buat kode lifetime</button>
+    <div id="adminResult" style="margin-top:10px;font-size:13px"></div>
+  </section>
+
+<header class="app-header">
+  <div class="brand">
+    <div class="brand-logo">@</div>
+    <div>
+      <div class="brand-title">UtasRasa</div>
+      <div class="brand-sub">Traffic Kuliner UMKM</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-sm" id="btnQuickExport" title="Export Seluruh Utas">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Export
+    </button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ================= TAB 1: PROFIL & GENERATE ================= -->
+  <section id="tab-generator" class="section active">
+    <div class="section-header">
+      <h1 class="section-title">Racik Profil Kuliner</h1>
+      <p class="section-desc">Masukkan detail usaha kulinermu. Generator lokal ini otomatis merangkai 30 hari utas dengan hook provokatif, alur storytelling, dan pemicu FOMO.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 0-10 10c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+        Data Bisnis Kuliner
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Nama Warung / Brand Kuliner</label>
+          <input type="text" id="bizName" class="form-input" placeholder="Misal: Bakmie Karet Mas Bro" value="Bakmie Karet Mas Bro">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Menu Signature / Andalan</label>
+          <input type="text" id="bizMenu" class="form-input" placeholder="Misal: Mie Karet Ayam Kampung Sambal Matah" value="Mie Karet Ayam Sambal Matah">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Kota / Lokasi Patokan</label>
+          <input type="text" id="bizCity" class="form-input" placeholder="Misal: Tebet, Jakarta Selatan" value="Tebet, Jakarta Selatan">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Keunikan / Rahasia Bahan (USP)</label>
+          <input type="text" id="bizUSP" class="form-input" placeholder="Misal: Mie bikin fresh tiap subuh tanpa air abu, kuah kaldu godok 8 jam" value="Kuah kaldu direbus 8 jam & mie ditarik fresh tiap pagi">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Target Konsumen</label>
+          <select id="bizAudience" class="form-select">
+            <option value="Pekerja kantoran & anak kos laperan">Pekerja Kantoran & Anak Kos</option>
+            <option value="Pecinta kuliner pedas & gurih nendang">Pecinta Pedas & Gurih</option>
+            <option value="Keluarga & penikmat porsi jumbo">Keluarga & Foodies Porsi Kenyang</option>
+            <option value="Gen-Z pencari spot nongkrong estetik murah">Gen Z & Nongkrong Cantik Hemat</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Gaya Bahasa (Tone Threads)</label>
+          <select id="bizTone" class="form-select">
+            <option value="santai-curhat">Curhat Blak-blakan (Relate & Hangat)</option>
+            <option value="provokatif-edukasi">Provokatif & Bongkar Resep (Ekspert)</option>
+            <option value="humor-ngocol">Humor Ngocol / Receh Khas Netizen</option>
+            <option value="story-dramatis">Perjuangan Owner & Drama Dapur</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Call To Action (CTA / Ajakan di Post Terakhir)</label>
+        <input type="text" id="bizCTA" class="form-input" placeholder="Misal: Cek bio buat titik GMaps atau sebut 'Warga Threads' dapet free pangsit!" value="Sebut kode 'Warga Threads' ke kasir biar dapet free pangsit krispi! Titik GMaps cek bio ya.">
+      </div>
+
+      <button class="btn btn-primary btn-block" id="btnGenerate">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Generate / Perbarui Kalender 30 Hari
+      </button>
+    </div>
+
+    <!-- Quick Tip Box -->
+    <div class="card" style="border-left: 4px solid var(--accent);">
+      <h3 style="font-size: 13px; font-weight: 700; margin-bottom: 4px; color: #fff;">💡 Tips Threads Kuliner:</h3>
+      <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.45;">
+        Algoritma Threads menyukai diskusi jujur. Jangan langsung hard selling di post pertama. Jadikan post 1 sebagai hook emosional/penasaran, post 2-3 penjelasan jujur, dan post terakhir ajak mampir / komen di bawah.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ================= TAB 2: KALENDER 30 HARI ================= -->
+  <section id="tab-calendar" class="section">
+    <div class="section-header">
+      <h1 class="section-title">30 Hari Utas Kuliner</h1>
+      <p class="section-desc">Koleksi utas siap copas. Sudah diformat hook, isi bertingkat, dan CTA pengundang pelanggan mampir.</p>
+    </div>
+
+    <!-- Progress Indicator -->
+    <div class="progress-card">
+      <div style="flex: 1; padding-right: 16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-secondary);">Progres Posting</span>
+          <span id="progressText" style="font-size: 13px; font-weight: 800; color: var(--accent);">0 / 30 Terposting</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="progressBar" class="progress-bar-fill"></div>
+        </div>
+      </div>
+      <button class="btn btn-sm" id="btnFilterPosted" title="Toggle tampilkan hanya yang belum dipost">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+        Filter
+      </button>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="filter-scroll">
+      <div class="chip active" data-category="all">Semua Hari (30)</div>
+      <div class="chip" data-category="Behind The Scene">Behind The Scene</div>
+      <div class="chip" data-category="Bongkar Resep & HPP">Bongkar HPP & Bahan</div>
+      <div class="chip" data-category="Storytelling UMKM">Curhat & Storytelling</div>
+      <div class="chip" data-category="Kontroversi Halus">Debat Kuliner</div>
+      <div class="chip" data-category="FOMO & Promo">Promo & Crowd Trap</div>
+    </div>
+
+    <!-- List of Threads -->
+    <div id="threadsListContainer">
+      <!-- Will be injected by JS -->
+    </div>
+  </section>
+
+
+  <!-- ================= TAB 3: BANK HOOK & TEMPLATE ================= -->
+  <section id="tab-hooks" class="section">
+    <div class="section-header">
+      <h1 class="section-title">Bank Hook Viral Kuliner</h1>
+      <p class="section-desc">Kumpulan kalimat pembuka pertama (Slide 1) yang terbukti memancing stop scrolling di feed Threads Indonesia.</p>
+    </div>
+
+    <div class="form-group" style="margin-bottom: 16px;">
+      <input type="text" id="hookSearch" class="form-input" placeholder="Cari topik hook: misal HPP, rugi, rahasia, chef, tetangga...">
+    </div>
+
+    <div id="hookListContainer">
+      <!-- Will be generated dynamically -->
+    </div>
+  </section>
+
+
+  <!-- ================= TAB 4: PANDUAN EKSEKUSI ================= -->
+  <section id="tab-guide" class="section">
+    <div class="section-header">
+      <h1 class="section-title">Panduan Algoritma Threads</h1>
+      <p class="section-desc">Cara mengubah interaksi Threads jadi pelanggan antre di kasir warungmu.</p>
+    </div>
+
+    <div class="card">
+      <div class="guide-step">
+        <div class="guide-num">1</div>
+        <div class="guide-text">
+          <h4>Aturan Emas: Dilarang Pasang Link di Post 1</h4>
+          <p>Threads membatasi jangkauan post pembuka yang ada tautan luar. Tulis seluruh cerita di post 1 s/d 3. Tautan GMaps / GoFood / Bio CUKUP taruh di post paling akhir (balasan/reply utas sendiri).</p>
+        </div>
+      </div>
+
+      <div class="guide-step">
+        <div class="guide-num">2</div>
+        <div class="guide-text">
+          <h4>Gunakan Foto Mentah (Raw Food Porn)</h4>
+          <p>Hindari poster Canva kaku yang terlihat seperti iklan spanduk. Foto mie yang lagi diaduk, minyak cabai yang mendidih, atau struk belanjaan pasar subuh dengan pencahayaan alami jauh lebih viral.</p>
+        </div>
+      </div>
+
+      <div class="guide-step">
+        <div class="guide-num">3</div>
+        <div class="guide-text">
+          <h4>Waktu Posting Keramat Kuliner</h4>
+          <p><strong>Jam 11.15 - 11.45:</strong> Saat orang mulai lapar mikir makan siang.<br>
+          <strong>Jam 16.30 - 17.30:</strong> Pas jam pulang kantor atau pengen cemilan sore.<br>
+          <strong>Jam 20.45 - 22.00:</strong> Jam rebahan laper malam (konten pedas/kuah gurih sangat sakti di sini).</p>
+        </div>
+      </div>
+
+      <div class="guide-step">
+        <div class="guide-num">4</div>
+        <div class="guide-text">
+          <h4>Teknik "Komen Balasan Pancingan"</h4>
+          <p>Setelah posting, langsung balas post pertamamu dengan satu pertanyaan pancingan, misal: <em>"Kalian kalau makan mie karet tim diaduk dulu atau kuah dipisah?"</em>. Balasan singkat meningkatkan skor interaksi.</p>
+        </div>
+      </div>
+
+      <div class="guide-step">
+        <div class="guide-num">5</div>
+        <div class="guide-text">
+          <h4>Kupon Rahasia Khusus Warga Threads</h4>
+          <p>Beri insentif eksklusif: <em>"Yang datang terus bisikin kasir 'Info Mas Bro dari Threads' dapet free es jeruk nipis"</em>. Ini bikin mereka merasa jadi orang dalam.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= TAB 5: TENTANG & DATA ================= -->
+  <section id="tab-about" class="section">
+    <div class="section-header">
+      <h1 class="section-title">Tentang & Pengaturan Data</h1>
+      <p class="section-desc">Data tersimpan 100% di browser kamu (Offline-First). Tanpa database luar, aman & cepat.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💾 Manajemen Penyimpanan Lokal</div>
+      <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 14px;">
+        Kamu bisa mencadangkan kalender utas saat ini atau memulihkannya kapan saja di perangkat lain.
+      </p>
+
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="btn btn-sm" id="btnExportJSON">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Backup (.json)
+        </button>
+        <button class="btn btn-sm" id="btnImportTrigger">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Restore Backup
+        </button>
+        <input type="file" id="importFileInput" accept=".json" style="display: none;">
+        <button class="btn btn-sm" id="btnResetAll" style="color: #ef4444; border-color: rgba(239,68,68,0.3);">
+          Reset Semua Data
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🛠️ Spesifikasi UtasRasa</div>
+      <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
+        <p>• <strong>Mesin Algoritma:</strong> Dynamic 30-Day Food Narrative Formula</p>
+        <p>• <strong>Framework:</strong> 5 Pilar Konten (BTS, Edukasi, Story, Kontroversi, Crowd Promo)</p>
+        <p>• <strong>Privasi:</strong> Tidak ada pelacakan, tidak memerlukan login / koneksi internet.</p>
+        <p>• <strong>Optimasi:</strong> Disesuaikan untuk format algoritma mikro-blog Threads 2025.</p>
+      </div>
+      <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border-color); font-size: 12px; color: var(--text-muted); text-align: center;">
+        UtasRasa v2.4 • Dibuat khusus untuk pengusaha UMKM Kuliner Indonesia 🇮🇩
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Modal Edit Utas -->
+<div class="modal-backdrop" id="editModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span style="font-weight: 700; font-size: 14px;" id="modalDayTitle">Edit Utas Hari 1</span>
+      <button class="btn btn-sm btn-icon" id="btnCloseModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Post 1: Hook (Kalimat Pembuka Penarik Mata)</label>
+        <textarea id="modalEditPost1" class="form-textarea" rows="3"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Post 2: Alur Cerita / Daging Utas</label>
+        <textarea id="modalEditPost2" class="form-textarea" rows="4"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Post 3: Call to Action (Ajakan mampir/komen)</label>
+        <textarea id="modalEditPost3" class="form-textarea" rows="3"></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-sm" id="btnCancelEdit">Batal</button>
+      <button class="btn btn-sm btn-primary" id="btnSaveEdit">Simpan Perubahan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Popup -->
+<div id="toast" class="toast">Teks disalin ke clipboard!</div>
+
+<!-- Bottom Navigation Bar -->
+<nav class="tab-bar">
+  <button class="tab-btn active" data-target="tab-generator">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.5a1.5 1.5 0 1 1-3 0V11a1.5 1.5 0 1 1 3 0zm-1.5-7.5a1.5 1.5 0 1 1 1.5-1.5 1.5 1.5 0 0 1-1.5 1.5z"/></svg>
+    <span>Profil</span>
+  </button>
+  <button class="tab-btn" data-target="tab-calendar">
+    <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+    <span>30 Hari</span>
+  </button>
+  <button class="tab-btn" data-target="tab-hooks">
+    <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+    <span>Bank Hook</span>
+  </button>
+  <button class="tab-btn" data-target="tab-guide">
+    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+    <span>Panduan</span>
+  </button>
+  <button class="tab-btn" data-target="tab-about">
+    <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+    <span>Data</span>
+  </button>
+</nav>
+</div><!-- /appShell -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/public-config.js"></script>
+<script src="/auth.js"></script>
+<script>
+/**
+ * UtasRasa - Engine Generator 30 Hari Threads UMKM Kuliner
+ */
+
+// Master Blueprint Formula 30 Hari
+const THREAD_TEMPLATES = [
+  // 1-5
+  {
+    day: 1,
+    pillar: "Storytelling UMKM",
+    title: "Awal Mula Resep & Kenapa Nekat Jualan",
+    hook: "Dulu pas mutusin jualan {menu} di {kota}, banyak tetangga bisik-bisik: 'Emang ada yang mau beli makanan kayak gitu?'",
+    body: "Tiga bulan pertama buka {nama_usaha}, omzet harian pernah cuma Rp 45 ribu. Bahkan mau bayar sewa tempat aja musti nombok pinjaman online.\n\nTapi kami yakin banget sama satu hal: rahasia {usp} ini gak bakal boongin lidah pembeli.\n\nHari ini, ngeliat antrean kalian tiap sore bikin semua capek lunas terbayar.",
+    cta: "Kalian yang lagi berjuang ngerintis usaha apa pun di {kota}, semangat ya! Jangan nyerah dulu.\n\nYang laper, {cta}"
+  },
+  {
+    day: 2,
+    pillar: "Bongkar Resep & HPP",
+    title: "Bongkar Alasan Harga & Kualitas Bahan",
+    hook: "Banyak yang nanya di DM: 'Kak kok harga seporsi {menu} bisa terjangkau, tapi kuah dan aromanya beda sama yang lain? Pake pengawet ya?'",
+    body: "Sini kita buka-bukaan tanpa ditutup-tutupin.\n\nAlasan kenapa {nama_usaha} rasanya gurih nendang itu murni karena {usp}.\n\nKami motong margin keuntungan tipis biar anak kos dan buruh kantor tetep bisa makan enak tiap hari tanpa kantong bolong. Kita untung dikit, yang penting dapur ngebul dan pelanggan balik lagi.",
+    cta: "Boleh buktikan sendiri aromanya langsung ke warung. {cta}"
+  },
+  {
+    day: 3,
+    pillar: "Behind The Scene",
+    title: "Ritual Jam 4 Pagi di Dapur",
+    hook: "Jam 04.30 pagi waktu sebagian besar orang di {kota} masih tarik selimut, dapur {nama_usaha} udah berasap tebal.",
+    body: "Banyak yang ngira jualan {menu} itu gampang: tinggal racik, sajikan, dapet cuan.\n\nPadahal dari subuh buta kami udah harus seleksi bahan segar di pasar, ngaduk bumbu panas-panas, dan mastiin standar rasa nggak geser 1 mili pun.\n\nCapek? Banget. Tapi pas mangkok kalian habis tak bersisa, rasanya plong.",
+    cta: "Menu batch pagi ini udah siap diserbu! {cta}"
+  },
+  {
+    day: 4,
+    pillar: "Kontroversi Halus",
+    title: "Debat Cara Makan yang Benar",
+    hook: "Sebagai owner {nama_usaha}, ada satu hal yang bikin kami geleng-geleng kepala tiap liat cara orang makan {menu}...",
+    body: "Ada yang langsung tuang kuah/sambal sampai banjir merah, ada yang makannya dipisah satu-satu kayak lagi ujian lab pangan.\n\nSebenernya gak ada yang salah, TAPI kalau mau dapet 'peak flavor' dari {usp}, urutannya wajib hirup kaldunya dulu satu sendok, baru santap saat masih mengepul panas!",
+    cta: "Kalian tipe yang mana nih? Tim campur aduk rata atau tim estetik? Coba debat di kolom komentar!"
+  },
+  {
+    day: 5,
+    pillar: "FOMO & Promo",
+    title: "Rahasia Menu Hidden Batch",
+    hook: "Khusus hari ini, chef {nama_usaha} iseng bikin racikan {menu} dengan porsi ekstra gurih tapi cuma ada 25 porsi...",
+    body: "Bukan trik marketing bikinan agensi, tapi emang supplier bahan baku andalan kami cuma bawa stok terbatas pagi tadi.\n\nSiapa cepat dia dapet. Biasanya jam 13.00 udah ludes kalau warga Threads udah mulai spill.",
+    cta: "Biar nggak keabisan pas nyampe, buruan meluncur! {cta}"
+  },
+
+  // 6-10
+  {
+    day: 6,
+    pillar: "Storytelling UMKM",
+    title: "Drama Supplier Nakal yang Pernah Bikin Rugi",
+    hook: "Pernah hampir gulung tikar gara-gara dioper bahan baku busuk sama supplier nakal...",
+    body: "Waktu itu pesanan {menu} di {nama_usaha} lagi ramai-ramainya. Tiba-tiba stok bahan utama yang dateng aromanya asem dan kualitasnya ancur.\n\nPilihannya cuma dua: tetep masak biar dapet untung, atau buang 15 kg bahan dan nolak puluhan pembeli.\n\nKami milih rugi uang jutaan hari itu ketimbang nipu lidah pelanggan setia. Karena kejujuran itu modal utama UMKM.",
+    cta: "Karena kami jaga amanah ini, sampai sekarang kualitas kami jamin 100%. {cta}"
+  },
+  {
+    day: 7,
+    pillar: "Behind The Scene",
+    title: "Trik Memilih Bahan Baku Segar",
+    hook: "Tips milih bahan baku buat {menu} yang jarang di-spill pedagang kuliner ke orang awam:",
+    body: "1. Jangan beli bahan yang warnanya terlalu kinclong mencurigakan.\n2. Cek tekstur kekenyalan, harus mantul bukan benyek.\n3. Di {nama_usaha}, kami selalu pakai prinsip: kalau kami sendiri gak mau makan makanan itu, haram hukumnya disajikan ke pembeli.",
+    cta: "Simpan utas ini buat belanja mingguan kalian di pasar. Dan kalau males masak, mampir aja: {cta}"
+  },
+  {
+    day: 8,
+    pillar: "Edukasi & Mitos",
+    title: "Mitos Micin & Gurih Kaldu Asli",
+    hook: "'Pasti pake micin sekarung ya biar rasanya senagih itu?' Jawaban jujur dari owner {nama_usaha}:",
+    body: "Faktanya: gurih yang nempel lama di tenggorokan (aftertaste) itu gak bisa dimanipulasi sama penyedap instan.\n\nRasa umami alami itu lahir dari proses {usp}.\n\nPenyedap rasa sintetis cuma gurih di ujung lidah tapi bikin haus berlebihan. Rasain sendiri bedanya di warung kami.",
+    cta: "Tenggorokan dijamin adem tanpa bikin serak! {cta}"
+  },
+  {
+    day: 9,
+    pillar: "Interaksi Netizen",
+    title: "Usulan Tambah Menu Baru",
+    hook: "Kalau {nama_usaha} mau rilis varian baru dari {menu}, kalian lebih vote pedas manis membara atau kuah creamy gurih?",
+    body: "Dapur kami lagi trial racikan baru buat manjain lidah kalian. Target konsumen kami {audience} katanya lagi butuh yang bikin mata melek pas jam kerja suntuk.\n\nKomen paling banyak likes bakal langsung kami jadikan menu official minggu depan!",
+    cta: "Tulis ide gila kalian di kolom komentar ya! Yang idenya kepilih dapet voucher makan gratis."
+  },
+  {
+    day: 10,
+    pillar: "FOMO & Promo",
+    title: "Traktiran Spesial Hari Gajian",
+    hook: "Gajian udah cair, saatnya self-reward pake makanan yang beneran ngasih kebahagiaan hakiki...",
+    body: "Udah sebulan banting tulang di {kota}, jangan siksa perutmu pake makanan instan dingin lagi.\n\nMangkok hangat {menu} di {nama_usaha} udah menanti dengan aroma wangi yang bikin beban kerjaan langsung ambyar.",
+    cta: "Ajak temen satu kubikel kantor! {cta}"
+  },
+
+  // 11-15
+  {
+    day: 11,
+    pillar: "Storytelling UMKM",
+    title: "Review Bintang 1 Pertama Kami",
+    hook: "Masih inget banget rasanya pengen nangis di pojokan pas dapet review bintang 1 pertama di Google Maps...",
+    body: "Waktu itu kasir salah input nota, pesanan {menu} kelamaan keluar karena mati listrik.\n\nPelanggan ngamuk di internet, bilang 'warung kapok mampir'.\n\nAlih-alih baper, kami cetak komplain itu, kami tempel di dinding dapur jadi cambuk. Kami rombak total SOP dapur. Dari kesalahan itu, {nama_usaha} bisa secepat sekarang melayani kalian.",
+    cta: "Kritik kalian adalah nyawa kami. Mampir dan nilai kemajuan kami hari ini: {cta}"
+  },
+  {
+    day: 12,
+    pillar: "Behind The Scene",
+    title: "Kenapa Kami Tolak Bahan Kimia Pengawet",
+    hook: "Kenapa {menu} buatan {nama_usaha} gak tahan sampai 3 hari kalau ditaruh suhu ruang?",
+    body: "Jawabannya simpel: karena ZERO PRESERVATIVE.\n\nBanyak yang nyaranin pake cairan pengenyal/pengawet biar bisa stok banyak di kulkas. Kami tolak mentah-mentah.\n\nKonsekuensinya: kami harus bikin fresh tiap hari, capek dua kali lipat. Tapi kesehatan pelanggan jauh lebih mahal.",
+    cta: "Makan makanan sehat tanpa was-was: {cta}"
+  },
+  {
+    day: 13,
+    pillar: "Kontroversi Halus",
+    title: "Kuliner Enak Gak Harus Mahal",
+    hook: "Siapa bilang makanan enak standar resto bintang 5 harus seharga ratusan ribu di mall megah?",
+    body: "Di {nama_usaha}, kami pangkas semua biaya dekorasi boros, sewa mall mahal, dan seragam mentereng.\n\nSemua fokus dana kami larikan ke: KUALITAS DAGING & BUMBU TERBAIK.\n\nKalian bayar murni untuk rasa makanan yang masuk ke mulut, bukan bayar sewa pendingin ruangan.",
+    cta: "Seporsi kenikmatan jujur ada di sini. {cta}"
+  },
+  {
+    day: 14,
+    pillar: "Edukasi & Mitos",
+    title: "Anatomi Seporsi Makanan Juara",
+    hook: "Bedah anatomi seporsi {menu} di {nama_usaha}: kenapa setiap sendokannya bikin nagih?",
+    body: "Lapisan 1: Suhu penyajian yang pas (gak bikin lidah melepuh, aroma semerbak).\nLapisan 2: Tekstur yang balance antara lembut dan krispi.\nLapisan 3: Resep andalan {usp} yang bikin bumbunya meresap sampai ke serat terdalam.",
+    cta: "Gak percaya sebelum nyendok sendiri! {cta}"
+  },
+  {
+    day: 15,
+    pillar: "FOMO & Promo",
+    title: "Challenge Piring Bersih",
+    hook: "Tantangan buat warga Threads {kota}: bisa gak makan {menu} tanpa nyisa kuah atau bumbunya sedikit pun?",
+    body: "Rata-rata 9 dari 10 orang yang makan di {nama_usaha} piringnya licin kayak abis dicuci.\n\nBukan cuma karena porsinya pas, tapi emang racikan bumbunya terlalu berharga buat disisain di mangkok.",
+    cta: "Kalian berani terima challenge ini? Mampir hari ini: {cta}"
+  },
+
+  // 16-20
+  {
+    day: 16,
+    pillar: "Storytelling UMKM",
+    title: "Kisah Karyawan Pertama yang Setia",
+    hook: "Kenalin ini Mas/Mba di balik mangkok {menu} favorit kalian tiap hari di {nama_usaha}...",
+    body: "Waktu awal buka dan omzet sepi, beliau yang bilang: 'Tenang Bos, rezeki gak bakal ketuker, yang penting rasanya konsisten'.\n\nUMKM ini bukan cuma tentang angka penjualan, tapi tentang keluarga kecil yang menghidupi anak sekolah dan dapur rumah dari setiap porsi yang kalian beli.",
+    cta: "Terima kasih sudah mendukung nafkah keluarga UMKM lokal! {cta}"
+  },
+  {
+    day: 17,
+    pillar: "Behind The Scene",
+    title: "Uji Rasa Tiap Pagi Sebelum Buka Gerbang",
+    hook: "Kenapa mangkok pertama {menu} gak pernah kami jual ke pelanggan?",
+    body: "Karena mangkok pertama wajib dimakan oleh Head Chef dan Owner dulu jam 09.30 WIB.\n\nKalau lidah kami ngerasa keasinan sedikit aja, satu panci besar kaldu bakal kami koreksi ulang sebelum gerbang dibuka untuk umum.\n\nKami gak mau kalian bayar untuk mangkok eksperimen.",
+    cta: "Kualitas selalu terkontrol rapi. {cta}"
+  },
+  {
+    day: 18,
+    pillar: "Interaksi Netizen",
+    title: "Rekomendasi Menu Buat yang Lagi Patah Hati",
+    hook: "Kalo lagi bad mood, stres kerjaan, atau patah hati... makanan apa di {nama_usaha} yang paling manjur jadi obat?",
+    body: "Konon seporsi {menu} pedas gurih hangat bisa memicu hormon endorfin dan serotonin lebih cepet daripada nunggu chat balasan si doi.\n\nPerut kenyang, pikiran tenang, masalah kantor langsung kerasa sepele.",
+    cta: "Butuh pelarian lezat hari ini? Sini mampir: {cta}"
+  },
+  {
+    day: 19,
+    pillar: "Kontroversi Halus",
+    title: "Spill Rahasia Pedagang: Kenapa Makanan Pinggir Jalan Lebih Gurih?",
+    hook: "Kenapa makanan warung UMKM seringkali lebih berjiwa dibanding makanan di restoran franchise raksasa?",
+    body: "Karena franchise besar terikat takaran sachet pabrik yang kaku. Di {nama_usaha}, kami memasak dengan 'feeling' bumbu rempah asli dan sentuhan tangan langsung.\n\nKeberanian bumbu dan aroma wok/kuah dari {usp} itu gak bisa diproduksi mesin robot otomatis.",
+    cta: "Rasakan sentuhan bumbu otentik di sini: {cta}"
+  },
+  {
+    day: 20,
+    pillar: "FOMO & Promo",
+    title: "Diskon Khusus Jam Galau Sore",
+    hook: "Jam 15.00 - 17.00 adalah jam paling kritis anak kantor di {kota}: ngantuk tapi kerjaan numpuk...",
+    body: "Obat paling ampuh bukan kopi doang, tapi ngunyah {menu} hangat bareng temen satu divisi.\n\nBikin mata auto melek dan energi balik 100% buat nyelesaiin deadline sore.",
+    cta: "Bungkus rame-rame ke kantor atau mampir langsung: {cta}"
+  },
+
+  // 21-25
+  {
+    day: 21,
+    pillar: "Storytelling UMKM",
+    title: "Momen Haru: Pelanggan Bawa Orang Tuanya",
+    hook: "Paling terharu kalau ngeliat anak muda bawa orang tuanya yang udah sepuh makan ke {nama_usaha}...",
+    body: "Kemarin ada anak cowok bilang: 'Pak, ini {menu} yang sering aku ceritain di rumah'. Dan bapaknya tersenyum sambil ngabisin kuahnya pelan-pelan.\n\nMakanan bukan sekadar kalori pengganjal perut, makanan itu jembatan kenangan keluarga.",
+    cta: "Kapan terakhir kali traktir orang tersayang makan enak? {cta}"
+  },
+  {
+    day: 22,
+    pillar: "Bongkar Resep & HPP",
+    title: "Hitungan Jujur Biaya Sambal & Bumbu",
+    hook: "Harga cabai dan bawang di pasar {kota} lagi meroket gila-gilaan, tapi kenapa porsi sambal di {nama_usaha} gak dikurangin?",
+    body: "Banyak pedagang ngakalin dengan cara dicampur tomat busuk atau diencerin air berlebihan.\n\nPrinsip kami: mending profit berkurang sementara daripada nurunin standar kepedasan yang udah dicintai pelanggan.\n\nKalian bayar buat kualitas, bukan sambal encer hambar.",
+    cta: "Pencinta sambal mantap merapat! {cta}"
+  },
+  {
+    day: 23,
+    pillar: "Behind The Scene",
+    title: "Cara Kami Sterilkan Alat Makan",
+    hook: "Satu hal yang jarang diperhatiin pembeli tapi jadi obsesi dapur {nama_usaha}: kebersihan sendok dan mangkok.",
+    body: "Semua mangkok dan sendok dicuci 3 tahap dengan air panas mengalir, bukan cuma dicelup di ember kobokan keruh.\n\nMakan enak itu harus tenang. Kami jaga higienitas dari dapur sampai meja makan kalian.",
+    cta: "Makan nyaman, bersih, dan higienis: {cta}"
+  },
+  {
+    day: 24,
+    pillar: "Interaksi Netizen",
+    title: "Tebak Menu dari Bunyi Masaknya",
+    hook: "Dengerin suara 'cesss' minyak panas pas menu {menu} lagi dimasak ini, siapa yang auto laper?",
+    body: "Suara wajan panas dan aroma bawang goreng yang menyeruak itu terapi terbaik pelepas lelah.\n\nPaling cocok dinikmati bareng es teh manis jumbo di meja pojok favorit.",
+    cta: "Udah kebayang kan wanginya? Jangan ditahan, langsung cus: {cta}"
+  },
+  {
+    day: 25,
+    pillar: "FOMO & Promo",
+    title: "Jatah Akhir Pekan Cepat Habis",
+    hook: "Peringatan ramah weekend: stok {menu} hari Sabtu/Minggu di {nama_usaha} biasanya ludes 2 jam lebih cepat...",
+    body: "Banyak rombongan gowes dan keluarga yang udah reservasi atau datang dari pagi.\n\nBiar gak dapet zonk cuma liat plang 'HABIS', usahakan merapat sebelum jam makan siang ya!",
+    cta: "Langsung amankan mejamu sekarang: {cta}"
+  },
+
+  // 26-30
+  {
+    day: 26,
+    pillar: "Storytelling UMKM",
+    title: "Terima Kasih Netizen Threads!",
+    hook: "Mau ngucap terima kasih sebesar-besarnya buat warga Threads {kota} yang luar biasa ramah...",
+    body: "Sejak sering sharing cerita dapur di sini, banyak banget yang mampir ke {nama_usaha} sambil bilang: 'Saya tau tempat ini dari Threads lho!'.\n\nKomunitas di sini asik banget, bener-bener saling dukung usaha lokal kecil tanpa gengsi.",
+    cta: "Kalian luar biasa. Mampir hari ini ada salam hangat dari owner: {cta}"
+  },
+  {
+    day: 27,
+    pillar: "Bongkar Resep & HPP",
+    title: "Trik Bikin Bumbu Meresap Sempurna",
+    hook: "Satu tips memasak dari dapur {nama_usaha} yang bisa kalian tiru di rumah waktu masak:",
+    body: "Kuncinya ada di timing api kecil dan resting time. Jangan buru-buru disajikan begitu matang. Biarkan bumbu meresap beberapa menit agar sari pati rasa menyatu.\n\nItu kenapa {menu} racikan kami selalu gurih sampai ke gigitan paling akhir berkat {usp}.",
+    cta: "Kalau lagi mager masak sendiri di rumah, serahkan ke kami: {cta}"
+  },
+  {
+    day: 28,
+    pillar: "Kontroversi Halus",
+    title: "Porsi Kenyang vs Porsi Nanggung",
+    hook: "Paling kesel gak sih makan di tempat viral tapi porsinya sakiprit kayak cuma buat cuci gigi?",
+    body: "Di {nama_usaha}, moto kami simpel: pembeli harus pulang dalam keadaan kenyang dan senyum lebar.\n\nTarget konsumen kami {audience} butuh energi nyata, bukan porsi estetik yang bikin 1 jam kemudian kelaparan lagi.",
+    cta: "Makan kenyang porsi jujur tanpa tipu-tipu: {cta}"
+  },
+  {
+    day: 29,
+    pillar: "Behind The Scene",
+    title: "Review Penutupan Toko Tiap Malam",
+    hook: "Jam 21.30: Lampu warung {nama_usaha} mulai diredupkan, tapi lantai dapur disikat sampai kesat.",
+    body: "Sebelum pulang ke rumah masing-masing, tim dapur selalu evaluasi: apa komplain hari ini, bahan apa yang musti dipesan subuh besok, dan bersyukur atas rezeki hari ini.\n\nBesok pagi kami siap menyambut kalian lagi dengan senyum dan mangkok terbaik.",
+    cta: "Sampai ketemu besok pagi! Simpan lokasinya dulu: {cta}"
+  },
+  {
+    day: 30,
+    pillar: "FOMO & Promo",
+    title: "Closing Bulan: Undian Meja Terbaik",
+    hook: "Genap 30 hari kami berbagi cerita seputar {menu}. Hari ini ada traktiran kejutan di {nama_usaha}!",
+    body: "Buat kalian yang udah ngikutin perjalanan kami dari awal, terima kasih sudah menjadi bagian dari keluarga besar kuliner kami di {kota}.\n\nTanpa kalian, warung kecil kami bukan apa-apa.",
+    cta: "Khusus hari ini sebut kata sandi 'Pelanggan Setia' ke kasir! {cta}"
+  }
+];
+
+// Bank Hooks Tambahan
+const VIRAL_HOOK_BANK = [
+  { cat: "Curhat / Emosional", text: "Jangan pernah nekat buka usaha kuliner kalau mentalmu belum siap ngadepin hal ini..." },
+  { cat: "Bongkar Rahasia", text: "Trik kotor beberapa oknum pedagang saat cabai mahal, dan kenapa warung kami menolak cara itu." },
+  { cat: "FOMO Lokal", text: "Ada alasan kenapa warga sekitar sini rela antre berdiri panas-panas cuma demi sepiring ini..." },
+  { cat: "Debat Rasa", text: "Jujur, kalian tim yang makan kuahnya dulu sampai abis atau lauknya dulu yang dihabisin?" },
+  { cat: "Bongkar HPP", text: "Sini kubongkar kenapa harga seporsi di warung kami bisa murah tapi dagingnya melimpah ruah." },
+  { cat: "Review Jujur", text: "Nangis banget baca ulasan pembeli kemarin di Google Maps, ternyata gara-gara hal sepele ini..." },
+  { cat: "Behind Dapur", text: "Inilah yang terjadi di dapur jam 4 subuh sebelum seporsi makanan hangat sampai di mejamu." },
+  { cat: "Anti-Mainstream", text: "Stop buang-buang uang makan di resto mahal cuma demi beli nama dan pendingin ruangan." },
+  { cat: "Edukasi Lidah", text: "Cara bedain kuah kaldu sapi asli yang digodok 8 jam vs kuah bumbu instan sachet dalam 3 detik." },
+  { cat: "Momen Haru", text: "Tadi siang ada kakek penjual koran mampir ngitung koin receh di depan kasir warung kami..." },
+  { cat: "Promo Halus", text: "Chef kami hari ini khilaf ngasih porsi daging kebanyakan, buruan mampir sebelum sadar!" },
+  { cat: "Tips Masak", text: "Satu bahan dapur seharga 2 ribu perak yang bikin aroma tumisan harum sampai ke rumah tetangga." }
+];
+
+// App State
+let state = {
+  bizProfile: {
+    name: "Bakmie Karet Mas Bro",
+    menu: "Mie Karet Ayam Sambal Matah",
+    city: "Tebet, Jakarta Selatan",
+    usp: "Kuah kaldu direbus 8 jam & mie ditarik fresh tiap pagi",
+    audience: "Pekerja kantoran & anak kos laperan",
+    tone: "santai-curhat",
+    cta: "Sebut kode 'Warga Threads' ke kasir biar dapet free pangsit krispi! Titik GMaps cek bio ya."
+  },
+  generatedThreads: [],
+  postedDays: {}, // { dayNumber: boolean }
+  currentFilter: "all",
+  filterOnlyUnposted: false,
+  editingDayIndex: null
+};
+
+// LocalStorage Helper dengan Try/Catch
+function saveStateToStorage() {
+  try {
+    localStorage.setItem("utasrasa_state_v2", JSON.stringify(state));
+  } catch (err) {
+    console.warn("Storage tidak dapat diakses (private mode / kuota penuh)", err);
+  }
+}
+
+function loadStateFromStorage() {
+  try {
+    const raw = localStorage.getItem("utasrasa_state_v2");
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = Object.assign(state, parsed);
+    }
+  } catch (err) {
+    console.warn("Gagal memuat local storage", err);
+  }
+}
+
+// Generate Threads Data berdasarkan template + input profil
+function generateCalendarThreads() {
+  const p = state.bizProfile;
+  const list = [];
+
+  THREAD_TEMPLATES.forEach((tmpl) => {
+    // Replace variables {nama_usaha}, {menu}, {kota}, {usp}, {audience}, {cta}
+    const replaceVars = (str) => {
+      return str
+        .replace(/{nama_usaha}/g, p.name || "Warung Kami")
+        .replace(/{menu}/g, p.menu || "Menu Andalan")
+        .replace(/{kota}/g, p.city || "Kota Tercinta")
+        .replace(/{usp}/g, p.usp || "resep rempah warisan")
+        .replace(/{audience}/g, p.audience || "foodies")
+        .replace(/{cta}/g, p.cta || "Yuk mampir hari ini!");
+    };
+
+    list.push({
+      day: tmpl.day,
+      pillar: tmpl.pillar,
+      title: tmpl.title,
+      post1: replaceVars(tmpl.hook),
+      post2: replaceVars(tmpl.body),
+      post3: replaceVars(tmpl.cta)
+    });
+  });
+
+  state.generatedThreads = list;
+  saveStateToStorage();
+}
+
+// UI Notification Toast
+function showToast(msg) {
+  const toast = document.getElementById("toast");
+  toast.innerText = msg;
+  toast.classList.add("show");
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2200);
+}
+
+// Salin Teks ke Clipboard
+function copyToClipboard(text, successMsg = "Utas berhasil disalin! Tinggal tempel di Threads.") {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast(successMsg);
+    }).catch(() => {
+      fallbackCopy(text, successMsg);
+    });
+  } else {
+    fallbackCopy(text, successMsg);
+  }
+}
+
+function fallbackCopy(text, msg) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try {
+    document.execCommand("copy");
+    showToast(msg);
+  } catch (e) {
+    showToast("Gagal menyalin otomatis, silakan copy manual.");
+  }
+  document.body.removeChild(ta);
+}
+
+// Render Thread List Card
+function renderCalendarView() {
+  const container = document.getElementById("threadsListContainer");
+  container.innerHTML = "";
+
+  if (!state.generatedThreads || state.generatedThreads.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🍜</div>
+        <h3>Belum Ada Kalender Utas</h3>
+        <p>Klik tombol 'Generate Kalender 30 Hari' di tab Profil untuk meracik.</p>
+      </div>
+    `;
+    updateProgressUI();
+    return;
+  }
+
+  let countPosted = 0;
+  state.generatedThreads.forEach((item) => {
+    const isPosted = !!state.postedDays[item.day];
+    if (isPosted) countPosted++;
+
+    // Apply Filters
+    if (state.currentFilter !== "all" && item.pillar !== state.currentFilter) {
+      return;
+    }
+    if (state.filterOnlyUnposted && isPosted) {
+      return;
+    }
+
+    const card = document.createElement("div");
+    card.className = `thread-card ${isPosted ? "posted" : ""}`;
+    card.id = `thread-day-${item.day}`;
+
+    // Full thread text for one-click copy
+    const fullText = `[THREAD HARI KE-${item.day}: ${item.title}]\n\n--- POST 1 (HOOK) ---\n${item.post1}\n\n--- POST 2 (ISI) ---\n${item.post2}\n\n--- POST 3 (CTA) ---\n${item.post3}`;
+
+    card.innerHTML = `
+      <div class="thread-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="day-badge">HARI #${item.day}</span>
+          <span class="pillar-badge">${item.pillar}</span>
+        </div>
+        <span style="font-size:12px; font-weight:700; color:var(--text-secondary);">${item.title}</span>
+      </div>
+
+      <div class="thread-body">
+        <div class="threads-preview">
+          <!-- Post 1 -->
+          <div class="mock-post">
+            <div class="mock-avatar">1</div>
+            <div class="mock-meta">Post 1 (Hook Pembuka)</div>
+            <div class="mock-content">${escapeHTML(item.post1)}</div>
+          </div>
+          <!-- Post 2 -->
+          <div class="mock-post">
+            <div class="mock-avatar">2</div>
+            <div class="mock-meta">Post 2 (Alur Cerita & Isi)</div>
+            <div class="mock-content">${escapeHTML(item.post2)}</div>
+          </div>
+          <!-- Post 3 -->
+          <div class="mock-post">
+            <div class="mock-avatar">3</div>
+            <div class="mock-meta">Post 3 (CTA / Reply Lokasi)</div>
+            <div class="mock-content">${escapeHTML(item.post3)}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="thread-footer">
+        <label class="status-toggle">
+          <input type="checkbox" class="status-checkbox" data-day="${item.day}" ${isPosted ? "checked" : ""}>
+          <span>${isPosted ? "Sudah Di-post" : "Tandai Selesai"}</span>
+        </label>
+        <div class="thread-actions">
+          <button class="btn btn-sm btn-edit" data-day="${item.day}" title="Edit kalimat utas ini">
+            ✏️ Edit
+          </button>
+          <button class="btn btn-sm btn-primary btn-copy" data-day="${item.day}" title="Salin seluruh rangkaian utas">
+            📋 Salin Utas
+          </button>
+        </div>
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
+
+  updateProgressUI(countPosted);
+  bindThreadCardEvents();
+}
+
+function escapeHTML(str) {
+  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function updateProgressUI(overrideCount) {
+  let count = overrideCount;
+  if (count === undefined) {
+    count = Object.values(state.postedDays).filter(Boolean).length;
+  }
+  const total = 30;
+  const pct = Math.round((count / total) * 100);
+
+  const textEl = document.getElementById("progressText");
+  const barEl = document.getElementById("progressBar");
+  if (textEl) textEl.innerText = `${count} / ${total} Terposting (${pct}%)`;
+  if (barEl) barEl.style.width = `${pct}%`;
+}
+
+// Bind Click Events di List Thread
+function bindThreadCardEvents() {
+  // Checkbox toggle
+  document.querySelectorAll(".status-checkbox").forEach((chk) => {
+    chk.addEventListener("change", (e) => {
+      const day = e.target.getAttribute("data-day");
+      state.postedDays[day] = e.target.checked;
+      saveStateToStorage();
+      renderCalendarView();
+      showToast(e.target.checked ? `Hari #${day} ditandai sudah diposting!` : `Hari #${day} diatur belum diposting.`);
+    });
+  });
+
+  // Salin Button
+  document.querySelectorAll(".btn-copy").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const day = parseInt(btn.getAttribute("data-day"), 10);
+      const item = state.generatedThreads.find(t => t.day === day);
+      if (!item) return;
+
+      const formatted = `${item.post1}\n\n---\n${item.post2}\n\n---\n${item.post3}`;
+      copyToClipboard(formatted, `Utas Hari #${day} disalin lengkap!`);
+    });
+  });
+
+  // Edit Button
+  document.querySelectorAll(".btn-edit").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const day = parseInt(btn.getAttribute("data-day"), 10);
+      openEditModal(day);
+    });
+  });
+}
+
+// Modal Handlers
+function openEditModal(day) {
+  const item = state.generatedThreads.find(t => t.day === day);
+  if (!item) return;
+
+  state.editingDayIndex = day;
+  document.getElementById("modalDayTitle").innerText = `Edit Utas Hari #${item.day} (${item.title})`;
+  document.getElementById("modalEditPost1").value = item.post1;
+  document.getElementById("modalEditPost2").value = item.post2;
+  document.getElementById("modalEditPost3").value = item.post3;
+
+  document.getElementById("editModal").classList.add("show");
+}
+
+function closeEditModal() {
+  document.getElementById("editModal").classList.remove("show");
+  state.editingDayIndex = null;
+}
+
+// Render Bank Hook
+function renderHookBank(searchFilter = "") {
+  const container = document.getElementById("hookListContainer");
+  container.innerHTML = "";
+
+  const query = searchFilter.toLowerCase().trim();
+  const filtered = VIRAL_HOOK_BANK.filter(h => {
+    return h.text.toLowerCase().includes(query) || h.cat.toLowerCase().includes(query);
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div style="text-align:center; padding:20px; color:var(--text-muted); font-size:13px;">Tidak ada hook yang cocok dengan pencarian.</div>`;
+    return;
+  }
+
+  filtered.forEach(h => {
+    const card = document.createElement("div");
+    card.className = "hook-card";
+    card.innerHTML = `
+      <div>
+        <span class="hook-cat">${h.cat}</span>
+        <div class="hook-text">"${h.text}"</div>
+      </div>
+      <button class="btn btn-sm" title="Salin hook ini">Salin</button>
+    `;
+    card.querySelector("button").addEventListener("click", (e) => {
+      e.stopPropagation();
+      copyToClipboard(h.text, "Hook pembuka disalin!");
+    });
+    card.addEventListener("click", () => {
+      copyToClipboard(h.text, "Hook pembuka disalin!");
+    });
+    container.appendChild(card);
+  });
+}
+
+// Export Utas ke Format Teks TXT
+function exportAllThreadsToTxt() {
+  if (!state.generatedThreads || state.generatedThreads.length === 0) {
+    showToast("Kalender masih kosong, klik generate dulu!");
+    return;
+  }
+
+  let textContent = `====================================================\n`;
+  textContent += `KALENDER KONTEN 30 HARI THREADS - ${state.bizProfile.name.toUpperCase()}\n`;
+  textContent += `Menu Utama: ${state.bizProfile.menu}\n`;
+  textContent += `Lokasi: ${state.bizProfile.city}\n`;
+  textContent += `====================================================\n\n`;
+
+  state.generatedThreads.forEach(t => {
+    const isPosted = state.postedDays[t.day] ? "[SUDAH DIPOST]" : "[BELUM DIPOST]";
+    textContent += `----------------------------------------------------\n`;
+    textContent += `HARI #${t.day}: ${t.title} ${isPosted}\n`;
+    textContent += `Pilar: ${t.pillar}\n`;
+    textContent += `----------------------------------------------------\n\n`;
+    textContent += `[POST 1 - HOOK]:\n${t.post1}\n\n`;
+    textContent += `[POST 2 - ISI CERITA]:\n${t.post2}\n\n`;
+    textContent += `[POST 3 - CALL TO ACTION]:\n${t.post3}\n\n\n`;
+  });
+
+  const blob = new Blob([textContent], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `30-Hari-Threads-${state.bizProfile.name.replace(/[^a-z0-9]/gi, '_')}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast("File kalender 30 hari berhasil diunduh!");
+}
+
+// Download Backup JSON
+function downloadBackupJSON() {
+  const jsonStr = JSON.stringify(state, null, 2);
+  const blob = new Blob([jsonStr], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `UtasRasa-Backup-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast("File backup JSON berhasil diunduh!");
+}
+
+// Switch Section Tab
+function switchTab(targetId) {
+  document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+
+  const targetSection = document.getElementById(targetId);
+  const targetBtn = document.querySelector(`.tab-btn[data-target="${targetId}"]`);
+
+  if (targetSection) targetSection.classList.add("active");
+  if (targetBtn) targetBtn.classList.add("active");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Initialize Application
+document.addEventListener("DOMContentLoaded", () => {
+  loadStateFromStorage();
+
+  // Populate Input Profile from state
+  document.getElementById("bizName").value = state.bizProfile.name || "";
+  document.getElementById("bizMenu").value = state.bizProfile.menu || "";
+  document.getElementById("bizCity").value = state.bizProfile.city || "";
+  document.getElementById("bizUSP").value = state.bizProfile.usp || "";
+  document.getElementById("bizAudience").value = state.bizProfile.audience || "Pekerja kantoran & anak kos laperan";
+  document.getElementById("bizTone").value = state.bizProfile.tone || "santai-curhat";
+  document.getElementById("bizCTA").value = state.bizProfile.cta || "";
+
+  // Auto generate if empty
+  if (!state.generatedThreads || state.generatedThreads.length === 0) {
+    generateCalendarThreads();
+  }
+
+  renderCalendarView();
+  renderHookBank();
+
+  // TAB NAVIGATION CLICK
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-target");
+      switchTab(target);
+    });
+  });
+
+  // GENERATE BUTTON
+  document.getElementById("btnGenerate").addEventListener("click", () => {
+    state.bizProfile = {
+      name: document.getElementById("bizName").value.trim() || "Warung Makan Kami",
+      menu: document.getElementById("bizMenu").value.trim() || "Menu Andalan",
+      city: document.getElementById("bizCity").value.trim() || "Pusat Kota",
+      usp: document.getElementById("bizUSP").value.trim() || "resep rempah spesial",
+      audience: document.getElementById("bizAudience").value,
+      tone: document.getElementById("bizTone").value,
+      cta: document.getElementById("bizCTA").value.trim() || "Mampir hari ini!"
+    };
+
+    generateCalendarThreads();
+    renderCalendarView();
+    showToast("✨ 30 Hari Utas Berhasil Dirangkai!");
+    switchTab("tab-calendar");
+  });
+
+  // FILTER CHIPS CATEGORY
+  document.querySelectorAll(".chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      state.currentFilter = chip.getAttribute("data-category");
+      renderCalendarView();
+    });
+  });
+
+  // TOGGLE UNPOSTED ONLY
+  document.getElementById("btnFilterPosted").addEventListener("click", () => {
+    state.filterOnlyUnposted = !state.filterOnlyUnposted;
+    const btn = document.getElementById("btnFilterPosted");
+    if (state.filterOnlyUnposted) {
+      btn.style.background = "var(--accent)";
+      btn.style.color = "#fff";
+      showToast("Menampilkan hanya yang belum diposting.");
+    } else {
+      btn.style.background = "";
+      btn.style.color = "";
+      showToast("Menampilkan semua hari.");
+    }
+    renderCalendarView();
+  });
+
+  // QUICK EXPORT BUTTON
+  document.getElementById("btnQuickExport").addEventListener("click", exportAllThreadsToTxt);
+
+  // SEARCH HOOK BANK
+  document.getElementById("hookSearch").addEventListener("input", (e) => {
+    renderHookBank(e.target.value);
+  });
+
+  // BACKUP & RESTORE
+  document.getElementById("btnExportJSON").addEventListener("click", downloadBackupJSON);
+
+  const importTrigger = document.getElementById("btnImportTrigger");
+  const fileInput = document.getElementById("importFileInput");
+
+  importTrigger.addEventListener("click", () => fileInput.click());
+
+  fileInput.addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      try {
+        const imported = JSON.parse(event.target.result);
+        if (imported.generatedThreads && Array.isArray(imported.generatedThreads)) {
+          state = imported;
+          saveStateToStorage();
+          renderCalendarView();
+          showToast("Data backup berhasil dipulihkan!");
+        } else {
+          showToast("Format file JSON tidak sesuai!");
+        }
+      } catch (err) {
+        showToast("Gagal membaca file JSON!");
+      }
+    };
+    reader.readAsText(file);
+    fileInput.value = "";
+  });
+
+  // RESET BUTTON
+  document.getElementById("btnResetAll").addEventListener("click", () => {
+    if (confirm("Yakin ingin mereset semua tanda posting dan perubahan kalender?")) {
+      state.postedDays = {};
+      generateCalendarThreads();
+      renderCalendarView();
+      showToast("Semua status telah direset ke semula.");
+    }
+  });
+
+  // MODAL EDIT SAVE & CLOSE
+  document.getElementById("btnCloseModal").addEventListener("click", closeEditModal);
+  document.getElementById("btnCancelEdit").addEventListener("click", closeEditModal);
+
+  document.getElementById("btnSaveEdit").addEventListener("click", () => {
+    if (state.editingDayIndex !== null) {
+      const idx = state.generatedThreads.findIndex(t => t.day === state.editingDayIndex);
+      if (idx !== -1) {
+        state.generatedThreads[idx].post1 = document.getElementById("modalEditPost1").value;
+        state.generatedThreads[idx].post2 = document.getElementById("modalEditPost2").value;
+        state.generatedThreads[idx].post3 = document.getElementById("modalEditPost3").value;
+        saveStateToStorage();
+        renderCalendarView();
+        closeEditModal();
+        showToast(`Utas Hari #${state.editingDayIndex} berhasil diperbarui!`);
+      }
+    }
+  });
+
+  // Close modal when clicking outside box
+  document.getElementById("editModal").addEventListener("click", (e) => {
+    if (e.target.id === "editModal") {
+      closeEditModal();
+    }
+  });
+});
+</script>
+</body>
+</html>
