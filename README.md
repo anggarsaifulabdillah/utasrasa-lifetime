@@ -22,3 +22,4 @@ Set pada Project → Settings → Environment Variables (Production, Preview, De
 
 ## Deploy
 Upload seluruh isi folder ini ke repository GitHub, lalu import repository ke Vercel. Jangan hanya upload index.html.
+Deploy update UtasRasa
